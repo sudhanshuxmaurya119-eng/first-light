@@ -1,0 +1,7 @@
+{
+  "issues": [
+    {"key":"SAMPLE-1","rule":"javascript:S1481","component":"demo:src/app.mjs","line":9,"status":"OPEN","type":"CODE_SMELL","severity":"MINOR","message":"Remove unused variable 'label'."},
+    {"key":"SAMPLE-2","rule":"javascript:S1481","component":"demo:src/auth.js","line":3,"status":"OPEN","type":"CODE_SMELL","severity":"MINOR","message":"Remove unused variable 'token'."},
+    {"key":"SAMPLE-3","rule":"javascript:S2259","component":"demo:src/app.mjs","line":14,"status":"OPEN","type":"BUG","severity":"MAJOR","message":"Possible null dereference."}
+  ]
+}

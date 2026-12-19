@@ -1,0 +1,1 @@
+{"name":"first-light","version":"0.1.0","private":true,"license":"MIT","type":"module","scripts":{"test":"node --test"},"dependencies":{"@future-agi/omega-core":"1.7.0","@future-agi/omega-memory":"1.7.0","@future-agi/omega-sdk":"1.7.0"}}
