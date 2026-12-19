@@ -4,6 +4,16 @@ import { run } from './first-light.mjs';
 
 const project = 'sudhanshuxmaurya119-eng_first-light';
 
+function gateStatus(value) {
+  switch (value) {
+    case 'OK': return 'OK';
+    case 'WARN': return 'WARN';
+    case 'ERROR': return 'ERROR';
+    case 'NONE': return 'NONE';
+    default: throw Error('Invalid quality gate status');
+  }
+}
+
 export async function live(request = fetch) {
   async function get(path) {
     const response = await request(`https://sonarcloud.io/api/${path}`, {
@@ -28,8 +38,7 @@ export async function live(request = fetch) {
     throw Error('Invalid or truncated SonarCloud issues page');
   }
   const gate = await get(`qualitygates/project_status?projectKey=${project}`);
-  const status = gate?.projectStatus?.status;
-  if (typeof status !== 'string' || !status.trim()) throw Error('Missing quality gate status');
+  const status = gateStatus(gate?.projectStatus?.status);
   const after = await latest();
   if (analysis.key !== after.key || analysis.revision !== after.revision) {
     throw Error('Latest analysis changed during capture; retry');
@@ -46,10 +55,15 @@ export async function live(request = fetch) {
 
 if (import.meta.main) {
   try {
-    const { dir, status, report } = await live();
-    console.log(`Snapshot: ${dir}\nSonarCloud quality gate: ${status}\nTriage: ${report}`);
-  } catch (error) {
-    console.error(error.message);
+    const { status } = await live();
+    switch (status) {
+      case 'OK': console.log('SonarCloud quality gate: OK'); break;
+      case 'WARN': console.log('SonarCloud quality gate: WARN'); break;
+      case 'ERROR': console.log('SonarCloud quality gate: ERROR'); break;
+      case 'NONE': console.log('SonarCloud quality gate: NONE'); break;
+    }
+  } catch {
+    console.error('SonarCloud snapshot or triage failed.');
     process.exitCode = 1;
   }
 }
