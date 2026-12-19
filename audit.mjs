@@ -1,7 +1,7 @@
 import { AgentWorkflowRunner } from '@future-agi/omega-core/workflow';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync, renameSync } from 'node:fs';
-import { tirion } from './repair.mjs';
+import { GIT_PATH, tirion } from './repair.mjs';
 
 const files = ['first-light','triage','sonarcloud','repair','report','shift'];
 const graph = {
@@ -22,7 +22,7 @@ async function answer(path, prompt, ask) {
 export async function audit(root, slot, revision, ask=tirion) {
   if (!Number.isInteger(slot) || slot < 0 || slot >= files.length) return null;
   const file = files[slot]+'.mjs';
-  const git = (...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:30000});
+  const git = (...args)=>execFileSync(GIT_PATH,args,{encoding:'utf8',maxBuffer:30000});
   if (git('rev-parse','origin/main').trim() !== revision) return null;
   const code = git('show','origin/main:'+file);
   const prefix = root+'/audit-'+slot+'-'+revision;

@@ -14,7 +14,8 @@ const graph = {
 };
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
-const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+export const GIT_PATH = process.platform === 'win32' ? 'C:/Program Files/Git/cmd/git.exe' : '/usr/bin/git';
+const git = (...args) => execFileSync(GIT_PATH, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 const stop = reason => ({ status: 'blocked', reason, patch: null });
 
 export function tirion({ prompt }) {
@@ -135,7 +136,7 @@ export async function repair({ dir }, { ask = tirion } = {}) {
       return stop('Missing approval or uncertain checkpoint');
     if (build() !== diff) return stop('Source changed');
     const patch = join(base, 'candidate.patch');
-    execFileSync('git', ['apply', '--check', '-'], { input: diff, stdio: ['pipe', 'ignore', 'pipe'] });
+    execFileSync(GIT_PATH, ['apply', '--check', '-'], { input: diff, stdio: ['pipe', 'ignore', 'pipe'] });
     atomic(patch, diff);
     return { status: 'proposed', reason: 'Audited deletion; git apply --check passed', patch };
   } catch {
