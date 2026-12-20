@@ -18,7 +18,7 @@ export function verifyNight(text) {
       error('invalid or incomplete JSON');
       continue;
     }
-    const at = typeof row?.at === 'string' ? Date.parse(row.at) : NaN;
+    const at = typeof row?.at === 'string' ? Date.parse(row.at) : Number.NaN;
     if (!Number.isFinite(at) || new Date(at).toISOString() !== row.at) {
       error('invalid event timestamp');
       continue;
@@ -91,3 +91,4 @@ if (import.meta.main) {
     process.exitCode = 2;
   }
 }
+
