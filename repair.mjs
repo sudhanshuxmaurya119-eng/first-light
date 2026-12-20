@@ -24,7 +24,7 @@ export function tirion({ prompt }) {
   return new Promise((resolve, reject) => {
     const child = spawn(exe, ['--mode', 'ask', '--deny-tool', '*', '--max-model-requests', '2',
       '--prompt-permission-mode', 'fail-on-ask', '--prompt', prompt],
-    { shell: false, timeout: 90000, killSignal: 'SIGKILL', stdio: ['ignore', 'pipe', 'ignore'] });
+    { shell: false, timeout: 180000, killSignal: 'SIGKILL', stdio: ['ignore', 'pipe', 'ignore'] });
     let output = '';
     child.stdout.setEncoding('utf8').on('data', chunk => {
       output += chunk;
@@ -143,3 +143,4 @@ export async function repair({ dir }, { ask = tirion } = {}) {
     return stop('Snapshot, Git, workflow or checkpoint failure');
   }
 }
+

@@ -35,3 +35,9 @@ During a night, an additional pair of Omega roles designs and critiques a regres
 
 Tirion built the triage, SonarCloud adapter and repair workflow. Codex contributed setup, orchestration, hourly reviews, reporting and validation.
 
+
+## Inspect the run
+
+Start the optional read-only viewer with `node dashboard.mjs` and open http://127.0.0.1:4177/ on the same computer. It reads the saved shift every 30 seconds. Times are shown in IST. Codex built this viewer. Tirion implemented the log verifier.
+
+Run `node verify-night.mjs` to check timestamps, gaps, failures and restarts. Exit code 1 means the evidence is incomplete or needs review. The 12-minute gap threshold is a local diagnostic for a ten-minute schedule. A log alone cannot establish that no one intervened.
